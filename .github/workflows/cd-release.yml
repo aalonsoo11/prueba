@@ -1,0 +1,39 @@
+name: Despliegue Continuo (CD) - Generar Release
+
+# Este flujo se ejecuta unicamente al detectar la creacion de un nuevo Tag 
+# (por ejemplo: v1.0.0), cumpliendo el requisito de ejecutarse en el momento de versionar.
+on:
+  push:
+    tags:
+      - 'v*'
+
+jobs:
+  crear-release:
+    # Para el empaquetado y subida utilizamos un entorno Linux estandar.
+    runs-on: ubuntu-latest
+
+    steps:
+      # Paso 1: Obtener el codigo asociado al tag recien creado.
+      - name: Checkout del codigo
+        uses: actions/checkout@v4
+
+      # Paso 2: Configurar Java 21 para poder compilar el proyecto correctamente.
+      - name: Configurar Java 21
+        uses: actions/setup-java@v4
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+          cache: 'maven'
+
+      # Paso 3: Empaquetar la aplicacion (generando el .jar o .war).
+      # Usamos -DskipTests para no volver a ejecutar las pruebas, ya que el YAML del apartado A ya las validó.
+      - name: Compilar y empaquetar
+        run: mvn clean package -DskipTests
+
+      # Paso 4: Crear la Release oficial en GitHub y adjuntar el archivo ejecutable generado en la carpeta target.
+      - name: Crear Release y subir artefacto
+        uses: softprops/action-gh-release@v2
+        with:
+          files: target/*.jar # Cambia *.jar a *.war si configuraste el empaquetado como WAR en tu pom.xml
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

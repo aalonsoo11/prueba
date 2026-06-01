@@ -1,0 +1,35 @@
+name: Integracion Continua (CI) - Tests en Dev
+
+# Este flujo de trabajo se activa automaticamente cuando un desarrollador 
+# hace un 'push' (sube codigo) exclusivamente a la rama remota 'dev'.
+on:
+  push:
+    branches:
+      - dev
+
+jobs:
+  ejecutar-tests:
+    # Utilizamos una estrategia de matriz para ejecutar los trabajos 
+    # de forma simultanea tanto en Windows como en macOS.
+    strategy:
+      matrix:
+        os: [windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+
+    steps:
+      # Paso 1: Clonar el repositorio en la maquina virtual de GitHub.
+      - name: Checkout del codigo
+        uses: actions/checkout@v4
+
+      # Paso 2: Configurar el entorno con Java 21, version obligatoria del proyecto.
+      - name: Configurar Java 21
+        uses: actions/setup-java@v4
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+          cache: 'maven'
+
+      # Paso 3: Realizar una limpieza total de la carpeta target y ejecutar los tests.
+      # El comando 'clean' borra compilaciones previas y 'test' ejecuta las pruebas de MockMvc.
+      - name: Limpiar target y ejecutar tests
+        run: mvn clean test

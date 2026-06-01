@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/header :: header}"></head>
+<body class="d-flex flex-column min-vh-100">
+
+<nav th:replace="~{fragments/navbar :: navbar}"></nav>
+
+<main class="container flex-grow-1">
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-6">
+            <div class="card shadow-sm">
+                <div class="card-header bg-primary text-white">
+                    
+                </div>
+                <div class="card-body">
+                    <form th:action="@{/citas}" th:object="${Cita}" method="post">
+                        <input type="hidden" th:field="*{id}" />
+
+                        <!-- Nombre -->
+                        <div class="mb-3">
+                            <label for="nombre" class="form-label">
+                                <i class="bi me-1"></i>Paciente
+                            </label>
+                            <input id="nombre" th:field="*{nombre}" type="text"
+                                   class="form-control"
+                                   placeholder="Nombre del paciente"/>
+                        </div>
+
+                        <!-- Fecha -->
+                        <div class="mb-3">
+                            <label for="fecha" class="form-label">
+                                <i class="bi me-1"></i>Fecha
+                            </label>
+                            <input id="descripcion" th:field="*{fecha}"
+                                   class="form-control"
+                                   placeholder="Fecha"/>
+                        </div>
+
+                        <!-- Genero -->
+                        <div class="mb-3">
+                            <label for="hora" class="form-label">
+                                <i class="bi me-1"></i>Hora
+                            </label>
+                           <input id="hora" th:field="*{hora}"
+                                   class="form-control" 
+                                   placeholder="Hora"/>
+                       </div>
+
+                        
+                        <!-- Nombre -->
+                        <div class="mb-3">
+                            <label for="motivo" class="form-label">
+                                <i class="bi me-1"></i>Motivo
+                            </label>
+                            <input id="motivo" th:field="*{motivo}" 
+                                   class="form-control" 
+                                   placeholder="Motivo"/>
+                            </div>
+                       
+                        
+                      
+
+                        <!-- Botones -->
+                        <div class="d-flex gap-2 justify-content-end">
+                            <a th:href="@{/citas}" class="btn btn-secondary">
+                                <i class="bi bi-x-lg me-1"></i>Cancelar
+                            </a>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="bi bi-check-lg me-1"></i>Guardar
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/footer :: footer}"></footer>
+
+<div th:replace="~{fragments/scripts :: scripts}"></div>
+</body>
+</html>
